@@ -149,3 +149,18 @@ resource "aws_subnet" "rds_subnets" {
     Name = "${var.vpc_name}-${var.rds_subnets[count.index].prefix}"
   })
 }
+
+resource "aws_route_table" "rds_rt" {
+  vpc_id = aws_vpc.main.id
+
+  tags = merge(var.default_tags, {
+    Name = "${var.vpc_name}-rds-rt"
+  })
+}
+
+resource "aws_route_table_association" "rds_rt_association" {
+  count = length(var.rds_subnets)
+
+  subnet_id      = aws_subnet.rds_subnets[count.index].id
+  route_table_id = aws_route_table.rds_rt.id
+}

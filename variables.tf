@@ -85,3 +85,9 @@ variable "default_tags" {
     module_name = "vpc"
   }
 }
+
+variable "flow_log_retention_days" {
+  type        = number
+  description = "Days to keep VPC flow logs before S3 expires them."
+  default     = 1
+}

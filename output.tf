@@ -17,3 +17,7 @@ output "private_subnet_ids" {
 output "rds_subnet_ids" {
   value = aws_subnet.rds_subnets[*].id
 }
+
+output "flow_log_bucket_name" {
+  value = aws_s3_bucket.flow_logs.bucket
+}
